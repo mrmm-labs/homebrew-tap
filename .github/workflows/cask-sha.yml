@@ -1,0 +1,74 @@
+name: cask-sha
+
+on:
+  pull_request:
+    paths:
+      - "Casks/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cask-sha-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sha:
+    # Fork PRs get a read-only token and cannot be pushed to.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Recompute sha256 of changed casks
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            casks=$(git diff --name-only --diff-filter=AM "origin/$BASE...HEAD" -- 'Casks/*.rb')
+          else
+            casks=$(ls Casks/*.rb)
+          fi
+          for cask in $casks; do
+            version=$(sed -nE 's/^ *version "([^"]+)".*/\1/p' "$cask" | head -1)
+            url=$(sed -nE 's/^ *url "([^"]+)".*/\1/p' "$cask" | head -1)
+            url=${url//'#{version}'/$version}
+            case "$url" in
+              *'#{'*) echo "::error file=$cask::url uses an interpolation other than #{version}: $url"; exit 1 ;;
+            esac
+            echo "$cask: version $version, url $url"
+            if ! curl -fsSL --retry 3 -o asset.zip "$url"; then
+              echo "::error file=$cask::Could not download $url. Upstream may not have published a zip asset for $version; it needs a rebuild or a manual fix."
+              exit 1
+            fi
+            sha=$(shasum -a 256 asset.zip | cut -d' ' -f1)
+            sed -i '' -E "s/^( *sha256 )\"[0-9a-f]+\"/\1\"$sha\"/" "$cask"
+            echo "$cask: sha256 $sha"
+          done
+          rm -f asset.zip
+          if git diff --quiet; then
+            echo "sha256 already correct"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "fix(casks): update sha256"
+          git push origin "HEAD:$BRANCH"
+
+      - name: Style
+        run: |
+          brew tap mrmm-labs/tap "$GITHUB_WORKSPACE"
+          brew style mrmm-labs/tap
+
+      - name: Audit
+        run: |
+          for cask in Casks/*.rb; do
+            brew audit --cask "mrmm-labs/tap/$(basename "$cask" .rb)"
+          done
