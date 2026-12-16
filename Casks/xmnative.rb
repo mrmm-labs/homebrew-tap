@@ -1,6 +1,6 @@
 cask "xmnative" do
   # renovate: datasource=github-releases depName=arno4000/xmnative
-  version "0.2.0"
+  version "9.9.9"
   sha256 "860de48bfe5e7b507a40f713caec78a75344adaa97c3099fa86bc97212702990"
 
   url "https://github.com/arno4000/xmnative/releases/download/v#{version}/XMNative-v#{version}.zip"
