@@ -65,6 +65,7 @@ jobs:
       - name: Style
         run: |
           brew tap mrmm-labs/tap "$GITHUB_WORKSPACE"
+          brew trust mrmm-labs/tap
           brew style mrmm-labs/tap
 
       - name: Audit
