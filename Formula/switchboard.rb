@@ -43,7 +43,8 @@ class SbPrivateReleaseDownloadStrategy < CurlDownloadStrategy
     asset = JSON.parse(out.stdout).fetch("assets").find { |a| a["name"] == @asset }
     raise CurlDownloadStrategyError.new(url, "no asset #{@asset} in #{@owner}/#{@repo} #{@tag}") unless asset
 
-    asset_url = "https://api.github.com/repos/#{@owner}/#{@repo}/releases/assets/#{asset.fetch("id")}"
+    asset_id = asset.fetch("id")
+    asset_url = "https://api.github.com/repos/#{@owner}/#{@repo}/releases/assets/#{asset_id}"
     curl_download asset_url, to: temporary_path, timeout:,
                   header: auth_headers + ["Accept: application/octet-stream"], secrets: [token]
   end
