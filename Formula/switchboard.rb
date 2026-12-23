@@ -55,7 +55,6 @@ class Switchboard < Formula
   homepage "https://github.com/mrmm-labs/agents-switchboard"
   url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.4.0/switchboard-ctl-darwin-arm64",
       using: SbPrivateReleaseDownloadStrategy
-  version "0.4.0"
   sha256 "ae7cd4a460ec26ccbc62ca36acd7c4b3939b3cb101a1e5be874577289d17b369"
   depends_on arch: :arm64
   depends_on :macos
@@ -66,7 +65,7 @@ class Switchboard < Formula
     sha256 "1a3bec258a235aa18bd6acf15d352eabf989809530cdd253eb0bc00f38375849"
   end
 
-  resource "switchboard" do
+  resource "switchboard-core" do
     url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.4.0/switchboard-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "8ed01f1f6ba2519aed99b610b342609a1608075b475388d78d3142c80a40733d"
@@ -131,7 +130,7 @@ class Switchboard < Formula
     libexec.install "switchboard-ctl-darwin-arm64" => "switchboard-ctl"
     resource("switchboard-node").stage { libexec.install "switchboard-node-darwin-arm64" => "switchboard-node" }
     chmod 0755, libexec/"switchboard-node"
-    resource("switchboard").stage { libexec.install "switchboard-darwin-arm64" => "switchboard" }
+    resource("switchboard-core").stage { libexec.install "switchboard-darwin-arm64" => "switchboard" }
     chmod 0755, libexec/"switchboard"
     resource("switchboard-bitwarden").stage do
       libexec.install "switchboard-bitwarden-darwin-arm64" => "switchboard-bitwarden"
