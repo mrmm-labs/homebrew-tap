@@ -1,0 +1,66 @@
+name: formula
+
+on:
+  pull_request:
+    paths:
+      - "Formula/**"
+      - ".github/workflows/formula.yml"
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formula-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Style and audit
+        run: |
+          brew tap mrmm-labs/tap "$GITHUB_WORKSPACE"
+          brew trust mrmm-labs/tap
+          brew style mrmm-labs/tap
+          for f in Formula/*.rb; do
+            brew audit --strict --formula "mrmm-labs/tap/$(basename "$f" .rb)"
+          done
+
+  # A Homebrew release can change the private download strategy's base class; this finds it here, not on a Mac.
+  # Mints a read-only installation token of the release GitHub App (repository secrets RELEASE_APP_ID and
+  # RELEASE_APP_PRIVATE_KEY); without them the job does nothing.
+  install:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    env:
+      APP_ID: ${{ secrets.RELEASE_APP_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read-only token for the release repositories
+        id: app
+        if: env.APP_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: mrmm-labs
+          repositories: |
+            agents-switchboard
+            switchboard-plugins
+          permission-contents: read
+
+      - name: Install the formula
+        if: steps.app.outputs.token != ''
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          brew tap mrmm-labs/tap "$GITHUB_WORKSPACE"
+          brew trust --formula mrmm-labs/tap/switchboard
+          brew install mrmm-labs/tap/switchboard
+          brew test mrmm-labs/tap/switchboard
