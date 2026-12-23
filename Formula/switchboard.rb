@@ -36,8 +36,8 @@ class SbPrivateReleaseDownloadStrategy < CurlDownloadStrategy
     out = curl_output("--fail", api, header: auth_headers + ["Accept: application/vnd.github+json"],
                       secrets: [token], timeout:)
     unless out.success?
-      raise CurlDownloadStrategyError.new(url,
-"release #{@tag} of #{@owner}/#{@repo}: #{out.stderr.lines.map(&:strip).reject(&:empty?).last}")
+      reason = out.stderr.lines.map(&:strip).reject(&:empty?).last
+      raise CurlDownloadStrategyError.new(url, "release #{@tag} of #{@owner}/#{@repo}: #{reason}")
     end
 
     asset = JSON.parse(out.stdout).fetch("assets").find { |a| a["name"] == @asset }
