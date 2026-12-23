@@ -26,10 +26,6 @@ class SbPrivateReleaseDownloadStrategy < CurlDownloadStrategy
     ["Authorization: Bearer #{token}", "X-GitHub-Api-Version: 2022-11-28"]
   end
 
-  def last_line(text)
-    text.lines.map(&:strip).reject(&:empty?).last.to_s
-  end
-
   def resolve_url_basename_time_file_size(url, timeout: nil)
     [url, @asset, nil, nil, nil, false]
   end
@@ -41,7 +37,7 @@ class SbPrivateReleaseDownloadStrategy < CurlDownloadStrategy
                       secrets: [token], timeout:)
     unless out.success?
       raise CurlDownloadStrategyError.new(url,
-"release #{@tag} of #{@owner}/#{@repo}: #{last_line(out.stderr)}")
+"release #{@tag} of #{@owner}/#{@repo}: #{out.stderr.lines.map(&:strip).reject(&:empty?).last}")
     end
 
     asset = JSON.parse(out.stdout).fetch("assets").find { |a| a["name"] == @asset }
