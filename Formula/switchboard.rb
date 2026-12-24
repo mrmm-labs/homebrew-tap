@@ -266,6 +266,6 @@ class Switchboard < Formula
   end
 
   test do
-    assert_match "switchboard", shell_output("#{libexec}/switchboard-ctl --help 2>&1", 0..2)
+    assert_match "switchboard", shell_output("#{libexec}/switchboard-ctl --help 2>&1")
   end
 end
