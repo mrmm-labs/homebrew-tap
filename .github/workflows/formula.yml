@@ -17,19 +17,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Homebrew's own image on the docker runner: the repo goes in over stdin, so no path of the runner is mounted
   lint:
-    runs-on: macos-latest
+    runs-on: ${{ vars.RUNNER_DOCKER || 'vps-docker' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Style and audit
         run: |
-          brew tap mrmm-labs/tap "$GITHUB_WORKSPACE"
-          brew trust mrmm-labs/tap
-          brew style mrmm-labs/tap
-          for f in Formula/*.rb; do
-            brew audit --strict --formula "mrmm-labs/tap/$(basename "$f" .rb)"
-          done
+          tar -c Formula | docker run --rm -i -e CI=1 -e HOMEBREW_NO_AUTO_UPDATE=1 -e HOMEBREW_NO_ANALYTICS=1 ghcr.io/homebrew/brew@sha256:6fb5080f2b2c3f335b32713c93db6a0824de6664f9145ef14350c34e61671920 \
+            bash -c 'set -e; tap=mrmm-labs/tap; brew tap-new --no-git "$tap" > /dev/null; tar -x -C "$(brew --repository "$tap")"; brew trust "$tap"; brew style "$tap"; for f in "$(brew --repository "$tap")"/Formula/*.rb; do brew audit --strict --formula "$tap/$(basename "$f" .rb)"; done'
 
   # A Homebrew release can change the private download strategy's base class; this finds it here, not on a Mac.
   # Mints a read-only installation token of the release GitHub App (repository secrets RELEASE_APP_ID and
