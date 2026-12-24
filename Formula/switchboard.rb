@@ -53,116 +53,116 @@ end
 class Switchboard < Formula
   desc "Core, CLI and plugins for a Mac"
   homepage "https://github.com/mrmm-labs/agents-switchboard"
-  url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-ctl-darwin-arm64",
+  url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-ctl-darwin-arm64",
       using: SbPrivateReleaseDownloadStrategy
-  sha256 "8cad4fcfe5fca4913102f15bb2f8ef72b8f7fc5cea31cffb8f714340676b419f"
+  sha256 "fd413a41f4c9a8f0b7ee8cab5088434314859189d78bf69ad129c64ff690259b"
   depends_on arch: :arm64
   depends_on :macos
 
   resource "switchboard-node" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-node-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-node-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
-    sha256 "7c730d66950f9b56b370dec5dd914a0af5c00f3855011c8bde35af8b6599ad8d"
+    sha256 "bb5f3086f4e6cacf6fd4c26753361bc2492d5057e00178fc010eb3030e7d6bc6"
   end
 
   resource "switchboard-core" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
-    sha256 "dd39b6596470e816b62a9e663f2ab12401c46e938ce6739333f6141041d1d5c9"
+    sha256 "7ea5645ecf3739203ba961cc50007b8b4fbb9f1826e4758af5ed3557784d2cfb"
   end
 
   resource "switchboard-bitwarden" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-bitwarden-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-bitwarden-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
-    sha256 "2326499da24a4c7f92c1ec3dc6938479162ce9b87f7fca5e06545b1089c04296"
+    sha256 "7b82a61bcf5bf8b39768d51e5df52e2c4cc6dd2336f8bb9fab2e67040fe5dc3f"
   end
 
   resource "switchboard-github-app" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-github-app-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-github-app-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
-    sha256 "9f2c8330be22896fcad3a0f10f54c39123b7eef43e6f301e6d7b286c8f252d70"
+    sha256 "afbfacd358a0852fc38781336734e82989bf2f7eb2a4f84ca7fc2266c0bd5ce6"
   end
 
   resource "plugins-bastion-switchboard-bastion" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-bastion-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-bastion-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "926d18bc3a0793c3100816ee77a62848bfd8b7a0e354645b6126a8a48e31f98c"
   end
 
   resource "plugins-bastion-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-bastion.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-bastion.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "abe1f54d5b22c757097fb6cf557f309fa9130597579a1a763be741acfd4314ca"
   end
 
   resource "plugins-chat-approval-switchboard-chat-approval" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-chat-approval-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-chat-approval-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "2f975ed79763bd9e928d0258420747d2b39165825fa8b9260f714ba221b2a1d9"
   end
 
   resource "plugins-chat-approval-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-chat-approval.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-chat-approval.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "03d7656f5e1e7615acc44e4e8548752839296f0c566b8d6b373391e73f7acb79"
   end
 
   resource "plugins-chat-notify-switchboard-chat-notify" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-chat-notify-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-chat-notify-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "63b30be072576fe9f02e8b21ca0817e6214b6a367731f9a0af03bed62b8c9263"
   end
 
   resource "plugins-chat-notify-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-chat-notify.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-chat-notify.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "73afdfedcec54318c7536cd7fe2712894eb558ff6278fcd9dd9f8de7ae23d929"
   end
 
   resource "plugins-linear-switchboard-linear" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-linear-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-linear-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "ccbf1bea98299a39e4fd163d6904f165c30b9e6f975113ae07c51985f49e88d3"
   end
 
   resource "plugins-linear-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-linear.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-linear.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "bc659474f279d069e52ad1c28e4230811b44da5a1b3b1d0ff817e2969b7ccabe"
   end
 
   resource "plugins-linear-tracker-switchboard-linear-tracker" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-linear-tracker-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-linear-tracker-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "c1ee5d6568d7f9e2aa8eca2e6209b754538f071e69cd028422b42d50a9ec7651"
   end
 
   resource "plugins-linear-tracker-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-linear-tracker.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-linear-tracker.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "33caee98bb8bc288dcaf8146710092c3bd9ad41f4e4eefcb6506f4e7bd2e6f73"
   end
 
   resource "plugins-telegram-switchboard-telegram" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-telegram-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-telegram-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "1bc22d019ca65a39df78647f220354f9f8b3aefa5a62caee8bebf9ae5ac71429"
   end
 
   resource "plugins-telegram-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-telegram.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-telegram.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "a988d9d8064b28a373dedfc16ce392e87e0bcb6113345837714ab35a3d8d3fef"
   end
 
   resource "plugins-touchid-switchboard-touchid" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-touchid-darwin-arm64",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-touchid-darwin-arm64",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "fcc30bfde53aaefff2657442e5c263f66a0e0f1c63550cfa9cd246f392703fa9"
   end
 
   resource "plugins-touchid-plugin-json" do
-    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.5.0/switchboard-touchid.plugin.json",
+    url "https://github.com/mrmm-labs/agents-switchboard/releases/download/v0.6.0/switchboard-touchid.plugin.json",
         using: SbPrivateReleaseDownloadStrategy
     sha256 "c4a77db0a240af37762e2ad8447ab78f5951a339fea5e2c62eea101a9a32e1d5"
   end
@@ -234,10 +234,10 @@ class Switchboard < Formula
       (libexec/"plugins/touchid").install "switchboard-touchid.plugin.json" => "plugin.json"
     end
     (libexec/"SHA256SUMS").write <<~SUMS
-      7c730d66950f9b56b370dec5dd914a0af5c00f3855011c8bde35af8b6599ad8d  switchboard-node
-      dd39b6596470e816b62a9e663f2ab12401c46e938ce6739333f6141041d1d5c9  switchboard
-      2326499da24a4c7f92c1ec3dc6938479162ce9b87f7fca5e06545b1089c04296  switchboard-bitwarden
-      9f2c8330be22896fcad3a0f10f54c39123b7eef43e6f301e6d7b286c8f252d70  switchboard-github-app
+      bb5f3086f4e6cacf6fd4c26753361bc2492d5057e00178fc010eb3030e7d6bc6  switchboard-node
+      7ea5645ecf3739203ba961cc50007b8b4fbb9f1826e4758af5ed3557784d2cfb  switchboard
+      7b82a61bcf5bf8b39768d51e5df52e2c4cc6dd2336f8bb9fab2e67040fe5dc3f  switchboard-bitwarden
+      afbfacd358a0852fc38781336734e82989bf2f7eb2a4f84ca7fc2266c0bd5ce6  switchboard-github-app
       926d18bc3a0793c3100816ee77a62848bfd8b7a0e354645b6126a8a48e31f98c  plugins/bastion/switchboard-bastion
       abe1f54d5b22c757097fb6cf557f309fa9130597579a1a763be741acfd4314ca  plugins/bastion/plugin.json
       2f975ed79763bd9e928d0258420747d2b39165825fa8b9260f714ba221b2a1d9  plugins/chat-approval/switchboard-chat-approval
@@ -252,7 +252,7 @@ class Switchboard < Formula
       a988d9d8064b28a373dedfc16ce392e87e0bcb6113345837714ab35a3d8d3fef  plugins/telegram/plugin.json
       fcc30bfde53aaefff2657442e5c263f66a0e0f1c63550cfa9cd246f392703fa9  plugins/touchid/switchboard-touchid
       c4a77db0a240af37762e2ad8447ab78f5951a339fea5e2c62eea101a9a32e1d5  plugins/touchid/plugin.json
-      8cad4fcfe5fca4913102f15bb2f8ef72b8f7fc5cea31cffb8f714340676b419f  switchboard-ctl
+      fd413a41f4c9a8f0b7ee8cab5088434314859189d78bf69ad129c64ff690259b  switchboard-ctl
     SUMS
     bin.install_symlink libexec/"switchboard", libexec/"switchboard-ctl"
   end
