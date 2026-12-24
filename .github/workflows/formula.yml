@@ -2,9 +2,6 @@ name: formula
 
 on:
   pull_request:
-    paths:
-      - "Formula/**"
-      - ".github/workflows/formula.yml"
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
