@@ -32,6 +32,10 @@ The formula only stages the binaries under `libexec`. `switchboard-ctl` puts the
 ### Formula updates
 
 Every `switchboard` release opens a pull request here that regenerates `Formula/switchboard.rb` from the release's `SHA256SUMS` (a job in the release workflow of `agents-switchboard`, using the release GitHub App). By hand: in a checkout of `agents-switchboard`, `scripts/brew-formula.sh vX.Y.Z > Formula/switchboard.rb`, commit it here on a branch and open a pull request.
+### What gates a formula pull request
+
+The `main` ruleset requires the `lint` check of the `formula` workflow (`brew style` and `brew audit --strict` on every formula, in Homebrew's image) on every pull request, so the formula pull request of the release workflow can use GitHub auto-merge and merges only when `lint` is green. That workflow's own pull request is an exception to the rule that agents never use `--auto`: no agent merges it and the required check is what gates it. `brew test` needs the private release, so it runs only in the `install` job (after merge, weekly and on dispatch), not before the merge; a failure there is a follow-up fix.
+
 ## Updates
 
 [Renovate](https://docs.renovatebot.com) opens a pull request when upstream publishes a new release.
