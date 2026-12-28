@@ -19,6 +19,7 @@ XMNative is ad-hoc signed and not notarized. See `brew info --cask mrmm-labs/tap
 | Formula | Description |
 | --- | --- |
 | `switchboard` | The Switchboard core, CLI and plugins for a Mac (private releases) |
+| `yabai-mrmm` | [yabai](https://github.com/mrmm-labs/yabai) with the macOS 27 window-move patch |
 
 The `switchboard` releases are in private repositories, so `brew install` needs a token in `HOMEBREW_GITHUB_API_TOKEN` that can read them. Keep it in the login Keychain (service `brew-switchboard-releases`), not in a file, and pass it to the one command. The token source is one function, so it can change later without touching the formula:
 
